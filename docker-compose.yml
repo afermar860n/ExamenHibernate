@@ -1,0 +1,19 @@
+services:
+  mysql_hibernate:
+    image: mysql:8.0
+    container_name: mysql_hibernate
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: tienda
+    ports:
+      - "3310:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  adminer_hibernate:
+    image: adminer
+    container_name: adminer_hibernate
+    restart: always
+    ports:
+      - "8085:8080"
